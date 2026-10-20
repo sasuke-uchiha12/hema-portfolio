@@ -58,6 +58,9 @@ const emptyCertification: Certification = {
   title: '',
   issuer: '',
   date: '',
+  credentialId: '',
+  description: '',
+  skills: [],
   url: '',
 }
 
@@ -740,7 +743,10 @@ export default function AdminDashboard() {
                 <Input label="Title" value={certificationForm.title} onChange={(title) => setCertificationForm({ ...certificationForm, title })} />
                 <Input label="Issuer" value={certificationForm.issuer} onChange={(issuer) => setCertificationForm({ ...certificationForm, issuer })} />
                 <Input label="Date" value={certificationForm.date} onChange={(date) => setCertificationForm({ ...certificationForm, date })} />
+                <Input label="Credential ID" value={fieldValue(certificationForm.credentialId)} onChange={(credentialId) => setCertificationForm({ ...certificationForm, credentialId })} />
                 <Input label="URL" value={fieldValue(certificationForm.url)} onChange={(url) => setCertificationForm({ ...certificationForm, url })} />
+                <Textarea label="Description" value={fieldValue(certificationForm.description)} onChange={(description) => setCertificationForm({ ...certificationForm, description })} rows={4} />
+                <Input label="Skills (comma separated)" value={(certificationForm.skills ?? []).join(', ')} onChange={(value) => setCertificationForm({ ...certificationForm, skills: value.split(',').map((skill) => skill.trim()).filter(Boolean) })} />
               </div>
               <Toolbar
                 onSave={() => void saveCertification()}

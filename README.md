@@ -1,11 +1,20 @@
-# hema-portfolio
+# Thulasi Vasan S — Portfolio
 
-Personal portfolio of Hema Shruthi — built on a dark-themed AI engineer template.
+Personal portfolio for Thulasi Vasan S, a Machine Learning Engineer focused on applied AI, backend systems, and workflow automation.
 
-## Branches
+Built with React, TypeScript, Vite, and Tailwind CSS. Portfolio content is maintained in `src/data/content.ts`; public assets include the profile photo and résumé.
 
-| Branch | Purpose |
-|---|---|
-| `main` | Stable releases only |
-| `0.1.0-dev` | Development base — config, tooling, gitignore |
-| `feat/portfolio-content` | Active feature work — site content & code |
+## Development
+
+```bash
+npm install
+npm run dev
+```
+
+Create a local `.env` with the required Supabase values to use the portfolio CMS. Without those values, the app uses the local content in `src/data/content.ts`.
+
+## Build
+
+```bash
+npm run build
+```

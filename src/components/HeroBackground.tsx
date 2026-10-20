@@ -56,18 +56,6 @@ export default function HeroBackground() {
     if (!container || prefersReducedMotion()) return
 
     let active = true
-    let timeoutId: number | undefined
-    let idleId: number | undefined
-
-    const clearScheduledInit = () => {
-      window.clearTimeout(timeoutId)
-      if (idleId !== undefined && 'cancelIdleCallback' in window) {
-        window.cancelIdleCallback(idleId)
-      }
-      timeoutId = undefined
-      idleId = undefined
-    }
-
     const initScene = async () => {
       if (initialized.current) return
 
@@ -81,23 +69,12 @@ export default function HeroBackground() {
         }
         initialized.current = true
       } catch (error) {
+        unicornScriptPromise = null
         console.warn(error)
       }
     }
 
-    const scheduleInit = () => {
-      clearScheduledInit()
-
-      if ('requestIdleCallback' in window) {
-        idleId = window.requestIdleCallback(() => void initScene(), { timeout: 1200 })
-        return
-      }
-
-      timeoutId = globalThis.setTimeout(() => void initScene(), 450)
-    }
-
     const destroyScene = () => {
-      clearScheduledInit()
       if (!initialized.current) return
 
       window.UnicornStudio?.destroy?.()
@@ -107,31 +84,12 @@ export default function HeroBackground() {
       initialized.current = false
     }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          scheduleInit()
-          return
-        }
-
-        destroyScene()
-      },
-      { rootMargin: '160px 0px' },
-    )
-
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        destroyScene()
-      }
-    }
-
-    observer.observe(container)
-    document.addEventListener('visibilitychange', handleVisibilityChange)
+    // Initialize once on mount. Keeping the scene alive while scrolling avoids a
+    // destroy/re-init race when users return from the work section.
+    void initScene()
 
     return () => {
       active = false
-      observer.disconnect()
-      document.removeEventListener('visibilitychange', handleVisibilityChange)
       destroyScene()
     }
   }, [])

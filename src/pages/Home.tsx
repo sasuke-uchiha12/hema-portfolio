@@ -5,6 +5,7 @@ import RecentWork from '../components/RecentWork'
 import Experience from '../components/Experience'
 import Certifications from '../components/Certifications'
 import TechStackBanner from '../components/TechStackBanner'
+import BlogSection from '../components/BlogSection'
 // import TrustedBy from '../components/TrustedBy'  // kept for reference
 import About from '../components/About'
 import Footer from '../components/Footer'
@@ -59,6 +60,7 @@ export default function Home() {
           <Experience timeline={data.timeline} />
           <Certifications certifications={data.certifications} />
           <TechStackBanner techStack={data.profile.techStack} />
+          <BlogSection />
           <About about={data.profile.about} />
 
           <Footer profile={data.profile} />

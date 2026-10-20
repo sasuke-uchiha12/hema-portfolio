@@ -1,4 +1,4 @@
-import { Mail, Calendar, Twitter, Github, Globe, Linkedin } from 'lucide-react'
+import { Download, Mail, Twitter, Github, Globe, Linkedin } from 'lucide-react'
 import type { Profile } from '../types'
 
 export default function Footer({ profile }: { profile: Profile }) {
@@ -36,31 +36,35 @@ export default function Footer({ profile }: { profile: Profile }) {
               </a>
             </div>
 
-            {/* Book a call */}
+            {/* Résumé */}
             <div className="md:pl-8">
-              <p className="text-sm text-white/70">Schedule</p>
+              <p className="text-sm text-white/70">Résumé</p>
               <a
-                href={social.bookingUrl}
+                href={identity.resumeUrl}
+                download
                 className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium tracking-tight text-neutral-900 bg-white hover:bg-white/90 border border-white/10 mt-2 transition-colors"
               >
-                <Calendar className="w-4 h-4" />
-                <span>Book a call</span>
+                <Download className="w-4 h-4" />
+                <span>Download résumé</span>
               </a>
             </div>
 
             {/* Socials */}
             <div className="md:pl-8">
-              <p className="text-sm text-white/70">Social</p>
+              <p className="text-sm text-white/70">Profiles</p>
               <div className="flex flex-wrap gap-3 mt-2">
                 {[
-                  { href: social.linkedin, Icon: Linkedin },
-                  { href: social.github, Icon: Github },
-                  { href: social.twitter, Icon: Twitter },
-                  { href: social.website, Icon: Globe },
-                ].map(({ href, Icon }) => (
+                  { href: social.linkedin, label: 'LinkedIn', Icon: Linkedin },
+                  { href: social.github, label: 'GitHub', Icon: Github },
+                  { href: social.twitter, label: 'Twitter', Icon: Twitter },
+                  { href: social.website, label: 'Website', Icon: Globe },
+                ].filter(({ href }) => Boolean(href)).map(({ href, label, Icon }) => (
                   <a
                     key={href + Icon.displayName}
                     href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
                     className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white text-neutral-900 border border-white/10 hover:bg-white/90 transition-colors"
                   >
                     <Icon className="w-4 h-4" />

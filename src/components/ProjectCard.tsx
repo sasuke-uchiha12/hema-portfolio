@@ -1,6 +1,21 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Bot, Code2, Database, Shield, Eye, Camera, type LucideIcon } from 'lucide-react'
+import {
+  AudioLines,
+  Bot,
+  ChartNoAxesCombined,
+  ClipboardList,
+  Globe,
+  Code2,
+  Database,
+  FileText,
+  MessageSquare,
+  Shield,
+  Eye,
+  Camera,
+  Workflow,
+  type LucideIcon,
+} from 'lucide-react'
 import type { Project } from '../types'
 
 const iconMap: Record<string, LucideIcon> = {
@@ -10,6 +25,13 @@ const iconMap: Record<string, LucideIcon> = {
   Shield,
   Eye,
   Camera,
+  Workflow,
+  FileText,
+  Chart: ChartNoAxesCombined,
+  AudioLines,
+  MessageSquare,
+  ClipboardList,
+  Globe,
 }
 
 export default function ProjectCard({ project }: { project: Project }) {

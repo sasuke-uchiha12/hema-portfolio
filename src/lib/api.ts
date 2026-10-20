@@ -23,6 +23,7 @@ type ProjectRow = {
   highlights: string[] | null
   tech: string[] | null
   link: string | null
+  live_url: string | null
   featured: boolean | null
   sort_order: number | null
 }
@@ -46,6 +47,7 @@ type ExperienceRow = {
   year: string
   role: string
   description: string
+  details: string[] | null
   type: 'education' | 'work'
   current: boolean | null
   sort_order: number | null
@@ -56,6 +58,9 @@ type CertificationRow = {
   title: string
   issuer: string
   date: string
+  credential_id: string | null
+  description: string | null
+  skills: string[] | null
   url: string | null
   sort_order: number | null
 }
@@ -107,6 +112,7 @@ export function projectToRow(project: Project, sortOrder = 0): Omit<ProjectRow, 
     highlights: project.highlights ?? [],
     tech: project.tech ?? [],
     link: project.link ?? null,
+    live_url: project.liveUrl ?? null,
     featured: Boolean(project.featured),
     sort_order: sortOrder,
   }
@@ -128,6 +134,7 @@ export function projectFromRow(row: ProjectRow): Project {
     highlights: row.highlights ?? [],
     tech: row.tech ?? [],
     link: row.link ?? undefined,
+    liveUrl: row.live_url ?? undefined,
     featured: Boolean(row.featured),
   }
 }
@@ -167,6 +174,7 @@ export function experienceToRow(item: TimelineItem, sortOrder = 0): Omit<Experie
     year: item.year,
     role: item.role,
     description: item.description,
+    details: item.details ?? [],
     type: item.type,
     current: Boolean(item.current),
     sort_order: sortOrder,
@@ -179,6 +187,7 @@ export function experienceFromRow(row: ExperienceRow): TimelineItem {
     year: row.year,
     role: row.role,
     description: row.description,
+    details: row.details ?? undefined,
     type: row.type,
     current: Boolean(row.current),
   }
@@ -192,6 +201,9 @@ export function certificationToRow(
     title: item.title,
     issuer: item.issuer,
     date: item.date,
+    credential_id: item.credentialId ?? null,
+    description: item.description ?? null,
+    skills: item.skills ?? [],
     url: item.url ?? null,
     sort_order: sortOrder,
   }
@@ -203,6 +215,9 @@ export function certificationFromRow(row: CertificationRow): Certification {
     title: row.title,
     issuer: row.issuer,
     date: row.date,
+    credentialId: row.credential_id ?? undefined,
+    description: row.description ?? undefined,
+    skills: row.skills ?? [],
     url: row.url ?? undefined,
   }
 }

@@ -11,12 +11,8 @@ export default function Hero({ profile }: { profile: Profile }) {
         <div className="lg:col-span-7">
           <h1 className="leading-none text-white tracking-tight">
             <span className="block text-[12vw] sm:text-[10vw] md:text-[8vw] lg:text-[6.5vw] font-semibold">
-              {identity.name.split(' ').map((word, i) => (
-                <span key={i} className={i > 0 ? 'block' : ''}>
-                  <span className="tracking-tighter">{word}</span>
-                  {i === 0 && <span className="block" />}
-                </span>
-              ))}
+              <span className="block tracking-tighter">{identity.name.split(' ')[0]}</span>
+              <span className="block tracking-tighter">{identity.name.split(' ').slice(1).join(' ')}</span>
             </span>
           </h1>
 
@@ -77,7 +73,7 @@ export default function Hero({ profile }: { profile: Profile }) {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
 
-            <div className="absolute bottom-4 left-4 right-4 grid grid-cols-3 gap-3">
+            <div className={`absolute bottom-4 left-4 right-4 grid gap-3 ${heroStats.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}>
               {heroStats.map((stat) => (
                 <div
                   key={stat.label}

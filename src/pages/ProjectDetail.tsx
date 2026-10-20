@@ -7,8 +7,16 @@ import {
   Shield,
   Eye,
   Camera,
+  AudioLines,
+  ChartNoAxesCombined,
+  ClipboardList,
+  FileText,
+  MessageSquare,
+  Workflow,
   ArrowLeft,
   Github,
+  ExternalLink,
+  Globe,
   type LucideIcon,
 } from 'lucide-react'
 import Navbar from '../components/Navbar'
@@ -25,6 +33,13 @@ const iconMap: Record<string, LucideIcon> = {
   Shield,
   Eye,
   Camera,
+  Workflow,
+  FileText,
+  Chart: ChartNoAxesCombined,
+  AudioLines,
+  MessageSquare,
+  ClipboardList,
+  Globe,
 }
 
 export default function ProjectDetail() {
@@ -206,6 +221,17 @@ export default function ProjectDetail() {
               <Github className="w-4 h-4" />
               <span>View on GitHub</span>
             </a>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ml-3 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium tracking-tight text-white bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 transition-colors"
+              >
+                <ExternalLink className="w-4 h-4" />
+                <span>Live demo</span>
+              </a>
+            )}
           </div>
         )}
       </article>

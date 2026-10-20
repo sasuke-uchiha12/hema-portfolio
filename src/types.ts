@@ -37,6 +37,7 @@ export type Project = {
   highlights?: string[]
   tech?: string[]
   link?: string
+  liveUrl?: string
   featured?: boolean
 }
 
@@ -51,6 +52,7 @@ export type TimelineItem = {
   year: string
   role: string
   description: string
+  details?: string[]
   type: 'education' | 'work'
   current?: boolean
 }
@@ -60,6 +62,9 @@ export type Certification = {
   title: string
   issuer: string
   date: string
+  credentialId?: string
+  description?: string
+  skills?: string[]
   url?: string
 }
 

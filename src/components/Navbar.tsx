@@ -8,8 +8,10 @@ type NavLink = { label: string; href?: string; to?: string }
 const navLinks: NavLink[] = [
   { href: '/#work', label: 'Work' },
   { href: '/#experience', label: 'Experience' },
-  { to: '/blog', label: 'Blog' },
+  { href: '/#certifications', label: 'Learning' },
+  { href: '/#stack', label: 'Tech Stack' },
   { href: '/#about', label: 'About' },
+  { to: '/blog', label: 'Blog' },
   { href: '/#contact', label: 'Contact' },
 ]
 

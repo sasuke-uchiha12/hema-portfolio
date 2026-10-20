@@ -1,326 +1,386 @@
-import vitPost from '../content/blog/building-a-vision-transformer.md?raw'
 import type { BlogPost, Certification, Profile, Project, TimelineItem } from '../types'
 
 // ─── IDENTITY ────────────────────────────────────────────────────────────────
 export const identity = {
-  name: 'Hemashruthi Durairaj',
-  title: 'AI & ML Engineer',
+  name: 'Thulasi Vasan S',
+  title: 'Machine Learning Engineer',
   tagline:
-    'Pursuing a Master\'s in Data Science & AI at Universität des Saarlandes. I build intelligent systems — from vision transformers and RAG pipelines to generative AI applications — blending research rigour with hands-on engineering.',
-  email: 'hemashruthi1220@gmail.com',
-  resumeUrl: '#',
-  location: 'Saarbrücken, Germany',
-  locationSub: 'Open to remote & relocation',
-  focus: 'Data Science & AI',
-  focusSub: 'GenAI, CV, ML research',
-  availability: 'Open to opportunities',
-  availabilitySub: 'Internships & research roles',
+    'I build AI-powered applications, backend systems, and workflow automation — from RAG assistants and agentic systems to APIs and engineering-data tools.',
+  email: 'tryvasan02@gmail.com',
+  resumeUrl: '/resume.pdf',
+  location: 'India',
+  locationSub: 'Open to remote, hybrid & on-site',
+  focus: 'Applied AI & Backend',
+  focusSub: 'RAG, agents, APIs & automation',
+  availability: 'Open to full-time roles',
+  availabilitySub: 'AI, ML, backend & software engineering',
 }
 
-// ─── HERO STATS (overlay on photo) ───────────────────────────────────────────
 export const heroStats = [
-  { value: '8.58', label: 'CGPA' },
-  { value: '5+', label: 'projects' },
-  { value: '7+', label: 'certifications' },
+  { value: '1.5+', label: 'years in ML engineering' },
+  { value: '3+', label: 'years building software' },
+  { value: '5', label: 'programming languages' },
 ]
 
-// ─── HERO PHOTO ───────────────────────────────────────────────────────────────
-// TODO: Replace with Hema's actual photo
 export const heroImage = {
-  src: '/images/hema-dp1.jpeg',
-  alt: 'Hemashruthi Durairaj',
+  src: '/images/thulasi-headshot.png',
+  alt: 'Thulasi Vasan S',
 }
 
 // ─── PROJECTS ────────────────────────────────────────────────────────────────
+// Company case studies use only high-level, anonymized descriptions from the resume.
 export const projects: Project[] = [
   {
-    slug: 'hiveshield',
-    image: '/images/f16eab49-7c29-4933-aca8-f41b2c337f6f_800w.jpg',
-    alt: 'HIVESHIELD',
+    slug: 'product-support-rag-assistant',
+    image: '/images/work-product-support-rag.webp',
+    alt: 'Product-support RAG assistant',
     aspect: '16/9',
-    category: 'Cybersecurity ML',
-    categoryIcon: 'Shield',
-    title: 'HIVESHIELD — DDoS Detection',
-    description:
-      'Swarm-intelligence ML system using MOHADA (hybrid Dragonfly + Bee Colony algorithm) with SVM classifiers to detect and mitigate DDoS attacks in Software-Defined Networks. Simulated in Mininet.',
-    year: 'Mar 2024 — Oct 2024',
-    details:
-      'HIVESHIELD is an ML-based solution leveraging advanced swarm intelligence with MOHADA (Multi-Objective Hybrid Artificial Dragonfly Algorithm) — a hybrid feature-selection framework combining the Dragonfly and Artificial Bee Colony algorithms with SVM classifiers to detect and mitigate DDoS attacks. Network simulations in Mininet provided realistic testing and evaluation of the system in a controlled environment, contributing to the application of swarm intelligence in SDN cybersecurity.',
-    highlights: [
-      'Hybrid MOHADA feature selection (Dragonfly + Artificial Bee Colony)',
-      'SVM classifiers for DDoS detection and mitigation',
-      'Realistic network simulation and evaluation in Mininet',
-    ],
-    tech: ['Python', 'Machine Learning', 'SVM', 'Mininet', 'SDN'],
-    link: 'https://github.com/Hemashruthi/Hiveshield',
-    featured: true,
-  },
-  {
-    slug: 'vision-transformer',
-    image: '/images/7fc6a2de-15db-4034-8a23-06b7a43997f6_800w.jpg',
-    alt: 'Vision Transformer',
-    aspect: '4/3',
-    category: 'Computer Vision',
-    categoryIcon: 'Eye',
-    title: 'Vision Transformer (ViT)',
-    description:
-      'From-scratch ViT implementation with patch embeddings, multi-head self-attention, and positional encodings applied to CIFAR-10 classification using PyTorch.',
-    year: 'Sep 2024 — Oct 2024',
-    details:
-      'A from-scratch Vision Transformer exploring how Transformers — originally designed for NLP — can achieve high performance in computer vision by representing images as sequences of patches. Built and trained on the CIFAR-10 dataset for multiclass image classification.',
-    highlights: [
-      'Patch embedding mechanism converting images into patch sequences',
-      'Multi-head self-attention, positional embeddings, and transformer encoder layers',
-      'Complete ViT architecture applied to CIFAR-10 multiclass classification',
-    ],
-    tech: ['Python', 'PyTorch', 'Torchvision', 'NumPy', 'CIFAR-10'],
-    link: 'https://github.com/Hemashruthi/VisionTransformer-CIFAR10',
-    featured: true,
-  },
-  {
-    slug: 'genai-threat-hunting',
-    image: '/images/41f44e91-a4d8-4042-8253-0c6a79be833b_800w.jpg',
-    alt: 'GenAI Threat Hunting',
-    aspect: '4/3',
-    category: 'Generative AI',
+    category: 'Applied AI',
     categoryIcon: 'Bot',
-    title: 'GenAI for Threat Hunting',
+    title: 'Product-Support RAG Assistant',
     description:
-      'Integrated Generative AI into the cyber threat hunting pipeline at SETS (Govt. of India), delivering context-rich, explainable threat insights for improved detection.',
-    year: 'Jan 2025 — Jul 2025',
-    tech: ['Generative AI', 'LLMs', 'Threat Intelligence'],
+      'Built backend and agentic-AI components for a product-support assistant, including product-aware routing, knowledge retrieval, fallbacks, and grounded responses.',
+    details:
+      'Professional work at Invisibl Cloud. Contributed backend and agentic-AI components to a product-support assistant for a financial-services client. The system reached user acceptance testing. Client identity and internal implementation details are omitted.',
+    highlights: [
+      'Product-aware query routing',
+      'Knowledge-base retrieval with fallback retrieval',
+      'Grounded response generation',
+    ],
+    tech: ['Python', 'AWS Bedrock', 'AgentCore', 'Strands Agents', 'RAG', 'Lambda', 'Aurora PostgreSQL'],
     featured: true,
   },
   {
-    slug: 'anpr-face-recognition',
-    image: '/images/a2cd53da-e321-41c2-9467-565b1a1b0b52_800w.jpg',
-    alt: 'ANPR System',
-    aspect: '16/9',
-    category: 'Computer Vision',
-    categoryIcon: 'Camera',
-    title: 'ANPR + Face Recognition',
-    description:
-      'Automatic Number Plate Recognition system integrated with face recognition, built as part of applied GenAI coursework.',
-    tech: ['Computer Vision', 'Face Recognition', 'Generative AI'],
-    featured: true,
-  },
-  {
-    slug: 'rag-pipeline',
-    image: '/images/f826149d-7e8d-4b68-a4fd-cc16fb762142_800w.jpg',
-    alt: 'RAG pipeline',
-    aspect: '16/9',
-    category: 'RAG / LLMs',
-    categoryIcon: 'Database',
-    title: 'RAG Pipeline Experiments',
-    description:
-      'Hands-on exploration of vector embeddings, hybrid retrieval, chunk strategies, and graph-based RAG for enhanced LLM context retrieval.',
-    tech: ['RAG', 'Vector Embeddings', 'LLMs'],
-    featured: true,
-  },
-  {
-    slug: 'ngp-websmart',
-    image: '/images/36460156-d7ce-43aa-89af-e013fb87ccfc_800w.jpg',
-    alt: 'Frontend projects',
+    slug: 'configurable-ai-workflow-supervisor',
+    image: '/images/work-ai-workflow.webp',
+    alt: 'Configurable AI workflow supervisor',
     aspect: '4/3',
-    category: 'Frontend',
-    categoryIcon: 'Code2',
-    title: 'Web Development @ NGP Websmart',
+    category: 'AI Workflows',
+    categoryIcon: 'Workflow',
+    title: 'Configurable AI Workflow Supervisor',
     description:
-      'Built and shipped frontend features using React.js and Vuetify during a 7-month software developer internship.',
-    year: 'Jun 2023 — Dec 2023',
-    tech: ['React.js', 'Vuetify', 'JavaScript'],
+      'Developed reusable orchestration capabilities for long-running, multi-agent workflows with persistent state and configuration-driven execution.',
+    details:
+      'Professional work at Invisibl Cloud. Built workflow-supervisor capabilities around Python and FastAPI, using Burr state machines, dynamic DAG generation, persistent state, and Model Context Protocol (MCP) based service and tool selection.',
+    highlights: [
+      'Configuration-driven workflow generation',
+      'State-machine orchestration with persistent state',
+      'MCP-based service and tool selection',
+    ],
+    tech: ['Python', 'FastAPI', 'Burr', 'MCP', 'Dynamic DAGs', 'Elasticsearch'],
     featured: true,
+  },
+  {
+    slug: 'engineering-document-extraction',
+    image: '/images/work-document-extraction.webp',
+    alt: 'Engineering document extraction APIs',
+    aspect: '4/3',
+    category: 'Backend Engineering',
+    categoryIcon: 'FileText',
+    title: 'Engineering Document Extraction APIs',
+    description:
+      'Developed APIs to extract tables and engineering attributes from PDF and STEP files for RFQ and cost-estimation workflows.',
+    details:
+      'Professional work at Invisibl Cloud. Contributed document-processing APIs that extract structured tables and engineering attributes from PDF and STEP files. Project and client details are kept high-level.',
+    highlights: [
+      'Structured table extraction from engineering PDFs',
+      'Attribute extraction from STEP files',
+      'Data for RFQ and cost-estimation workflows',
+    ],
+    tech: ['Python', 'REST APIs', 'PDF Processing', 'STEP'],
+    featured: false,
+  },
+  {
+    slug: 'automotive-cae-analytics',
+    image: '/images/work-cae-analytics.webp',
+    alt: 'Automotive simulation analytics',
+    aspect: '16/9',
+    category: 'Engineering Automation',
+    categoryIcon: 'Chart',
+    title: 'Automotive CAE Analytics',
+    description:
+      'Automated crash-simulation force and stroke analysis, then classified simulation responses using engineering measures.',
+    details:
+      'Professional work at Invisibl Cloud. Automated Force-Time, Stroke-Time, and Force-Stroke analysis, and processed displacement, energy, and cabin-acceleration measures for response classification. Specific customer and model details are omitted.',
+    highlights: [
+      'Automated force and stroke plots and comparisons',
+      'Extracted response measures from simulation results',
+      'Generated CSV, image, and visualization outputs',
+    ],
+    tech: ['Python', 'Altair HyperWorks', 'HyperGraph', 'HyperView', 'LS-DYNA'],
+    featured: true,
+  },
+  {
+    slug: 'loaner-device-lifecycle-platform',
+    image: '/images/work-device-lifecycle.webp',
+    alt: 'Loaner device lifecycle platform',
+    aspect: '16/9',
+    category: 'Full-Stack Engineering',
+    categoryIcon: 'Code2',
+    title: 'Loaner Device Lifecycle Platform',
+    description:
+      'Contributed Go REST APIs and authorization to an internal platform for device inventory, repair cases, assignments, returns, and payments.',
+    details:
+      'Professional work at Invisibl Cloud. Contributed to an internal full-stack platform for a global consumer-technology client. Work included Go APIs, JWT authorization, QR-code functions, cloud storage, and secret-management integrations. Client identity and internal system details are omitted.',
+    highlights: [
+      'REST APIs for loaner-device and repair-case workflows',
+      'Supported JWT authorization and QR-code functions',
+      'Integrated cloud storage and secret-management services',
+    ],
+    tech: ['Go', 'Gorilla Mux', 'React', 'TypeScript', 'MongoDB', 'JWT', 'GCP', 'Docker'],
+    featured: true,
+  },
+  {
+    slug: 'movie-review-sentiment-analysis',
+    image: '/images/work-movie-sentiment.webp',
+    alt: 'Movie review web application',
+    aspect: '16/9',
+    category: 'Full-Stack Web App',
+    categoryIcon: 'MessageSquare',
+    title: 'Movie Review 2.0',
+    description:
+      'A React movie-review frontend with sentiment-based review sorting and a published static demo.',
+    details:
+      'Personal project. The GitHub Pages deployment is a frontend-only demo; no backend service is deployed there. The repository also contains Flask and MongoDB backend code, plus TextBlob sentiment scoring for sorting reviews.',
+    highlights: [
+      'Responsive React frontend and dynamic routing',
+      'TextBlob sentiment-scoring concept for reviews',
+      'Static frontend demo hosted on GitHub Pages',
+    ],
+    tech: ['React', 'Python', 'Flask', 'MongoDB', 'TextBlob'],
+    link: 'https://github.com/sasuke-uchiha12/Movie-Review-2.o',
+    liveUrl: 'https://sasuke-uchiha12.github.io/Movie-Review-2.o/',
+    featured: false,
+  },
+  {
+    slug: 'mcs-website',
+    image: '/images/work-mcs-website.webp',
+    alt: 'Math Computing Society website',
+    aspect: '16/9',
+    category: 'Frontend Web Design',
+    categoryIcon: 'Globe',
+    title: 'MCS Website',
+    description:
+      'A responsive landing page for the Math Computing Society, presenting its activities, events, and learning resources.',
+    details:
+      'Personal frontend project for the Math Computing Society. The published GitHub Pages version is a frontend-only demo; no backend service is deployed.',
+    highlights: [
+      'Responsive society landing page',
+      'Sections for activities, events, and resources',
+      'Published as a static GitHub Pages site',
+    ],
+    tech: ['React', 'React Router', 'Sass', 'GitHub Pages'],
+    link: 'https://github.com/sasuke-uchiha12/MCS-Website',
+    liveUrl: 'https://sasuke-uchiha12.github.io/MCS-Website/',
+    featured: true,
+  },
+  {
+    slug: 'spoken-language-identification',
+    image: '/images/work-language-identification.webp',
+    alt: 'Spoken language identification training pipeline',
+    aspect: '4/3',
+    category: 'Audio Machine Learning',
+    categoryIcon: 'AudioLines',
+    title: 'Spoken Language Identification',
+    description:
+      'A fine-tuning pipeline for spoken-language identification across 22 Indian languages, using the MMS-300M speech model and an open dataset.',
+    details:
+      'Personal project. The repository contains a configurable training script for fine-tuning facebook/mms-300m on the badrex/nnti-dataset-full dataset. It includes validation diagnostics for per-language accuracy, confusion matrices, and speaker-level results. Model training results are not claimed here.',
+    highlights: [
+      'Configurable fine-tuning and evaluation pipeline',
+      'Optional audio augmentation and experiment logging',
+      'Per-language and speaker-level validation diagnostics',
+    ],
+    tech: ['Python', 'PyTorch', 'Hugging Face', 'Transformers', 'Datasets', 'scikit-learn'],
+    link: 'https://github.com/sasuke-uchiha12/spoken-language-identification',
+    featured: true,
+  },
+  {
+    slug: 'e-complaint-system',
+    image: '/images/work-complaint-system.webp',
+    alt: 'E-Complaint System web application',
+    aspect: '4/3',
+    category: 'Full-Stack Web App',
+    categoryIcon: 'ClipboardList',
+    title: 'E-Complaint System',
+    description:
+      'A web application for submitting and managing complaints about electrical appliances across departments.',
+    details:
+      'Personal project. The public repository describes a complaint-submission form and management dashboard, built with React, Node.js, Express, and MongoDB. A live project link is listed in the repository README.',
+    highlights: [
+      'Complaint submission and tracking workflows',
+      'Management dashboard for handling reports',
+      'React frontend with an Express and MongoDB backend',
+    ],
+    tech: ['React', 'Node.js', 'Express', 'MongoDB'],
+    link: 'https://github.com/sasuke-uchiha12/E-Complaint',
+    featured: false,
   },
 ]
 
-// ─── AFFILIATED WITH ──────────────────────────────────────────────────────────
 export const trustedBy = {
-  heading: 'Affiliated With',
-  subheading: 'Research labs, universities, and government organisations.',
+  heading: 'Experience Across Teams',
+  subheading: 'Organizations and teams where I have studied or contributed.',
   logos: [
-    { name: 'Univ. des Saarlandes', font: '' },
-    { name: 'SETS — Govt. of India', font: 'font-semibold' },
+    { name: 'Invisibl Cloud', font: 'font-semibold' },
+    { name: 'God Particles', font: '' },
+    { name: 'College of Engineering, Guindy', font: '' },
     { name: 'Anna University', font: '' },
-    { name: 'CEG Tech Forum', font: 'font-bold' },
-    { name: 'IIT Madras', font: 'font-semibold' },
-    { name: 'NGP Websmart', font: '' },
-    { name: 'NCC Naval Wing', font: 'font-semibold' },
   ],
 }
 
-// ─── TECH STACK ───────────────────────────────────────────────────────────────
 export const techStack = {
-  frontend: ['Python', 'React.js', 'TypeScript', 'Vuetify', 'GIMP'],
+  frontend: ['Python', 'Go', 'JavaScript', 'TypeScript', 'SQL'],
   ai: [
-    'PyTorch',
-    'Scikit-learn',
-    'Hugging Face',
-    'LangChain',
-    'Generative AI',
+    'AWS Bedrock',
+    'Bedrock AgentCore',
+    'Strands Agents',
     'RAG',
-    'Vision Transformers',
-    'CNNs / LSTMs',
+    'MCP',
+    'FAISS',
+    'Azure OpenAI',
+    'PyTorch',
+    'Hugging Face',
   ],
   focus:
-    'Machine learning research, generative AI, retrieval-augmented generation, computer vision with Transformers, and building intelligent end-to-end applications.',
+    'Applied AI, retrieval systems, agentic workflows, backend services, cloud integrations, and dependable software engineering.',
 }
 
-// ─── TIMELINE ────────────────────────────────────────────────────────────────
 export const timeline: TimelineItem[] = [
   {
-    year: 'Oct 2025 — present',
-    role: "Master's — Data Science & AI",
+    year: 'Jul 2025 — present',
+    role: 'Machine Learning Engineer — Invisibl Cloud',
     description:
-      'Pursuing M.Sc. in Data Science and Artificial Intelligence at Universität des Saarlandes, Germany — one of Europe\'s leading AI research hubs (CISPA, DFKI, MPI).',
-    type: 'education',
+      'Building applied-AI systems, backend services, and automation for engineering workflows.',
+    details: [
+      'Across full-time and internship roles at Invisibl Cloud (Jan 2025–present), built backend and agentic-AI components for a product-support RAG assistant that reached user acceptance testing, using AWS Bedrock, AgentCore, Strands Agents, product-aware routing, retrieval, and grounded responses.',
+      'Engineered reusable workflow-supervisor capabilities for long-running multi-agent workflows with Python, FastAPI, Burr state machines, dynamic DAG generation, persistent state, and MCP-based tool selection.',
+      'Developed APIs to extract tables and engineering attributes from PDF and STEP files for RFQ and cost-estimation workflows.',
+      'Automated CAE result analysis across five simulation models, producing force and stroke comparisons, plots, CSVs, images, and visualization outputs.',
+      'Contributed Go REST APIs to a loaner-device and repair-case platform, including MongoDB-backed workflows and JWT authorization.',
+    ],
+    type: 'work',
     current: true,
   },
   {
-    year: 'Jan 2025 — Jul 2025',
-    role: 'Project Intern — SETS, Govt. of India',
+    year: 'Jan 2025 — Jun 2025',
+    role: 'Machine Learning Engineer Intern — Invisibl Cloud',
     description:
-      'Integrated Generative AI into cyber threat hunting at SETS-STARS program. Delivered context-rich, explainable threat insights under Scientist-C guidance.',
+      'Joined as a Machine Learning Engineer Intern and moved into a full-time role in July 2025.',
     type: 'work',
   },
   {
-    year: 'Feb 2024 — Sep 2024',
-    role: 'Research Intern — CEG / Anna University',
+    year: 'Jul 2023 — Dec 2023',
+    role: 'Web Developer Intern — God Particles',
     description:
-      'Engineered HIVESHIELD in the RCC Lab under Prof. Dr. K. Murugan — a DDoS detection system using Swarm Intelligence ML in Software-Defined Networking.',
+      'Developed web applications with React and Angular, an Angular HRMS, and e-commerce sites using WordPress and Shopify.',
     type: 'work',
   },
   {
-    year: 'Jun 2023 — Dec 2023',
-    role: 'Software Developer Intern — NGP Websmart',
+    year: '2020 — 2025',
+    role: 'Integrated M.Sc. in Information Technology',
     description:
-      'Built and delivered frontend features with React.js and Vuetify in a 7-month internship at NGP Websmart Pvt. Ltd., Chennai.',
-    type: 'work',
-  },
-  {
-    year: '2020 — Jun 2025',
-    role: 'Master of Science — Information Technology',
-    description:
-      'Completed an M.S. in Information Technology at College of Engineering, Guindy, Anna University — graduating with a CGPA of 8.58.',
+      'College of Engineering, Guindy, Anna University.',
     type: 'education',
   },
 ]
 
-// ─── CERTIFICATIONS ──────────────────────────────────────────────────────────
 export const certifications: Certification[] = [
   {
-    title: "CS50's Introduction to Artificial Intelligence with Python",
-    issuer: 'edX (Harvard University)',
-    date: 'Dec 2024',
-    url: 'https://courses.edx.org/certificates/f793bbdacf4a4135b923eaa858045413',
+    title: 'Agents and Workflows',
+    issuer: 'OpenAI',
+    date: 'Aug 2026',
+    credentialId: 'twptnvu73f',
+    url: 'https://academy.openai.com/public/certificate/twptnvu73f',
+    description: 'Completed OpenAI Academy’s course on AI agents, LLM-powered workflows, tool use, orchestration, and designing reliable agentic systems.',
+    skills: ['AI Agents', 'Agentic AI Development', 'LLM Workflows', 'Tool Use', 'Orchestration'],
   },
   {
-    title: 'Supervised Machine Learning: Regression and Classification',
-    issuer: 'DeepLearning.AI · Stanford Online',
-    date: 'Oct 2024',
-    url: 'https://www.coursera.org/account/accomplishments/verify/9X1Z8ZDNUBPX',
+    title: 'AI Agents Fundamentals',
+    issuer: 'Hugging Face',
+    date: 'Aug 2026',
+    credentialId: 'sasuke-uchiha12',
+    url: 'https://huggingface.co/datasets/agents-course/certificates/resolve/main/certificates/sasuke-uchiha12/2026-08-09.png',
+    description: 'Completed Unit 1 of the Hugging Face Agents Course, covering LLMs, messages and special tokens, tool use, the Thought–Action–Observation cycle, ReAct, and a first agent with smolagents.',
+    skills: ['AI Agents', 'Large Language Models', 'Tool Use', 'ReAct', 'smolagents'],
   },
   {
-    title: 'AI & Cloud Conference 2024',
-    issuer: 'TechXConf',
-    date: 'Nov 2024',
-    url: 'https://badge.techxconf.com/badge/15D1FC9D-41F4-4F49-9CD9-44A3DD048381',
+    title: 'Model Context Protocol: Advanced Topics',
+    issuer: 'Anthropic',
+    date: 'Aug 2026',
+    credentialId: 'uz2ih2rm5d8j',
+    url: 'https://verify.skilljar.com/c/uz2ih2rm5d8j',
+    description: 'Completed advanced MCP training covering sampling, roots, logging, progress notifications, JSON message types, STDIO and Streamable HTTP transports, and state management.',
+    skills: ['Model Context Protocol', 'Client–Server Model', 'Sampling', 'Transports', 'State Management'],
   },
   {
-    title: 'IBM Z Day 2024 — AI & Data Certificate',
+    title: 'Introduction to Model Context Protocol',
+    issuer: 'Anthropic',
+    date: 'Jul 2026',
+    credentialId: 'hgokbtn66wjt',
+    url: 'https://verify.skilljar.com/c/hgokbtn66wjt',
+    description: 'Completed Anthropic Academy’s MCP course covering architecture, clients and servers, tools, resources, prompts, context handling, and Python integrations.',
+    skills: ['Model Context Protocol', 'MCP Server Development', 'Tools', 'Resources', 'Python'],
+  },
+  {
+    title: 'Cloud Technical Series: AI Deep Dive',
+    issuer: 'Google Cloud Asia Pacific',
+    date: 'Feb 2025',
+    url: 'https://www.credential.net/fc0ed33e-c2a0-4a13-a2a0-4ff77193102e#acc.1Eb0Jwpg',
+    description: 'Attended three or more sessions on generative AI, Gemini, prompt engineering, AI agents, Vertex AI, and AI-driven infrastructure.',
+    skills: ['Artificial Intelligence', 'Google Gemini', 'Prompt Engineering', 'AI Agents', 'Vertex AI'],
+  },
+  {
+    title: 'IBM Z Day 2024 — Security',
     issuer: 'BeMyApp',
     date: 'Oct 2024',
-    url: 'https://www.virtualbadge.io/certificate-validator?credential=2f53ccd6-2782-4735-89d6-6e63927a517c',
+    credentialId: 'fb70ffdf-c98d-4c36-91db-64a3f18f61b3',
+    url: 'https://www.virtualbadge.io/certificate-validator?credential=fb70ffdf-c98d-4c36-91db-64a3f18f61b3',
+    skills: ['Security'],
   },
   {
-    title: 'AI For Everyone',
-    issuer: 'DeepLearning.AI',
-    date: 'Sep 2024',
-    url: 'https://www.coursera.org/account/accomplishments/verify/J4GHYNXKKD24',
+    title: 'IBM Z Day 2024 — AI & Data',
+    issuer: 'BeMyApp',
+    date: 'Oct 2024',
+    credentialId: '86c406f0-7891-4ee4-bfb7-1b932d87b412',
+    url: 'https://www.virtualbadge.io/certificate-validator?credential=86c406f0-7891-4ee4-bfb7-1b932d87b412',
+    skills: ['Artificial Intelligence', 'Machine Learning'],
   },
   {
-    title: 'NextGen Intelli: Generative AI',
-    issuer: 'College of Engineering, Guindy',
-    date: 'Mar 2024',
-  },
-  {
-    title: 'Python Programming for AI & Data Science',
-    issuer: 'Anna University Chennai',
-    date: 'Dec 2022',
+    title: 'Data Structures & Algorithms Essentials using C++',
+    issuer: 'System Design Master',
+    date: 'Oct 2024',
+    credentialId: 'UC-137c9fcf-11bf-4584-9fc9-3222d029f866',
+    url: 'https://www.udemy.com/certificate/UC-137c9fcf-11bf-4584-9fc9-3222d029f866/',
+    skills: ['C++', 'Data Structures', 'Algorithms', 'Problem Solving'],
   },
 ]
 
-// ─── MODEL EVALS / RESEARCH METRICS ──────────────────────────────────────────
-export const evals = {
-  chartData: [
-    { week: 'M1', score: 62 },
-    { week: 'M2', score: 67 },
-    { week: 'M3', score: 72 },
-    { week: 'M4', score: 76 },
-    { week: 'M5', score: 80 },
-    { week: 'M6', score: 85 },
-  ],
-  summaryCards: [
-    { label: 'Best accuracy', value: '85%', sub: 'HIVESHIELD DDoS', subColor: 'text-green-400' },
-    { label: 'ViT CIFAR-10', value: 'Top-5', subColor: 'text-white/50', sub: 'classification' },
-    { label: 'CGPA', value: '8.58', sub: 'MS — CEG', subColor: 'text-yellow-400' },
-  ],
-  categories: [
-    { label: 'Machine Learning', score: '87%' },
-    { label: 'Computer Vision', score: '82%' },
-    { label: 'Generative AI', score: '79%' },
-    { label: 'Cybersecurity', score: '75%' },
-  ],
-  recentTests: [
-    { name: 'HIVESHIELD — DDoS detection eval', time: 'Oct 2024', color: 'bg-green-400' },
-    { name: 'ViT CIFAR-10 classification', time: 'Oct 2024', color: 'bg-blue-400' },
-    { name: 'GenAI threat hunting pipeline', time: 'Jul 2025', color: 'bg-yellow-400' },
-  ],
-  frameworkStats: '5+ projects',
-  frameworkDesc:
-    'Research spanning swarm intelligence, vision transformers, and generative AI for cybersecurity. Coursework-certified through HarvardX CS50 AI, TechXConf 2024, and a 5-day NextGen Intelli GenAI workshop covering GANs, LLMs, RAG, and fine-tuning.',
-}
-
-// ─── ABOUT ───────────────────────────────────────────────────────────────────
 export const about = {
   image: '/images/e636d5f8-9fec-44fe-b4dd-4ccb5a90c3da_1600w.jpg',
-  imageAlt: 'Workspace',
-  bio: "I'm Hemashruthi — an AI and ML enthusiast currently pursuing my Master's in Data Science and AI at Universität des Saarlandes. I'm drawn to research that turns curiosity into impact: vision transformers, generative AI, retrieval-augmented systems, and intelligent applications. I also have a strong creative side — design thinking runs through everything I build.",
+  imageAlt: 'Green illustration of an engineer working with digital systems',
+  bio: "I'm Thulasi, a Machine Learning Engineer at Invisibl Cloud and an Integrated M.Sc. IT graduate from the College of Engineering, Guindy, Anna University. My work brings together applied AI and software engineering: I've contributed to RAG assistants, multi-agent workflows, backend APIs, and automation for engineering data. I enjoy working across the full system — from retrieval and orchestration to the services that make a product useful and reliable.",
   stats: [
-    { value: '8.58', label: 'CGPA' },
-    { value: '5+', label: 'Projects' },
-    { value: '7+', label: 'Certifications' },
+    { value: '3+', label: 'Years building software' },
+    { value: '5', label: 'Programming languages' },
   ],
   currentlyLearning:
-    'Deep diving into Data Science & AI foundations at Saarland, exploring advanced NLP, diffusion models, and building more intuition around transformer architectures.',
+    'I’m focused on applied AI, backend engineering, system design, and strengthening the software engineering fundamentals behind reliable products.',
 }
 
-// ─── SOCIAL / CONTACT ────────────────────────────────────────────────────────
 export const social = {
-  twitter: '#',
-  github: 'https://github.com/Hemashruthi',
-  website: '#',
-  linkedin: 'https://www.linkedin.com/in/hemashruthi0712/',
-  bookingUrl: '#',
+  twitter: '',
+  github: 'https://github.com/sasuke-uchiha12',
+  website: '',
+  linkedin: 'https://www.linkedin.com/in/thulasi-vasan-s/',
+  bookingUrl: '',
 }
 
 export const footerTagline = 'Build with AI.'
-export const footerCredit = 'Hemashruthi Durairaj — Open to internships & research roles'
+export const footerCredit = 'Thulasi Vasan S'
 
-// ─── BLOG ────────────────────────────────────────────────────────────────────
-// NOTE: mock content for now. Maps 1:1 to a future Supabase `blog_posts` table:
-// slug, title, excerpt, date, readingTime, tags, coverImage, content (markdown).
-export const blogPosts: BlogPost[] = [
-  {
-    slug: 'building-a-vision-transformer',
-    title: 'Building a Vision Transformer from scratch',
-    excerpt:
-      'No timm, no pretrained weights — just attention. What I learned typing out every layer of a ViT and training it on CIFAR-10.',
-    date: 'June 12, 2026',
-    readingTime: '5 min read',
-    tags: ['Computer Vision', 'PyTorch', 'Deep Learning'],
-    content: vitPost,
-  },
-]
+// No Thulasi-authored blog posts have been selected for publication yet.
+export const blogPosts: BlogPost[] = []
 
 export const profile: Profile = {
   identity,

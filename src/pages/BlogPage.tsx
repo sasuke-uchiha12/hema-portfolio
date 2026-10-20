@@ -7,6 +7,12 @@ import ErrorState from '../components/ErrorState'
 import { getBlogPosts, getProfile } from '../lib/api'
 import type { BlogPost, Profile } from '../types'
 
+const upcomingTopics = [
+  { title: 'Grounded retrieval for product support', category: 'Applied AI' },
+  { title: 'Designing stateful multi-agent workflows', category: 'AI systems' },
+  { title: 'Automating engineering-data analysis', category: 'Engineering tools' },
+]
+
 export default function BlogPage() {
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([])
   const [profile, setProfile] = useState<Profile | null>(null)
@@ -56,6 +62,23 @@ export default function BlogPage() {
             {blogPosts.map((post) => (
               <BlogCard key={post.slug} post={post} />
             ))}
+            {blogPosts.length === 0 && (
+              <div className="mt-10">
+                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
+                  <p className="text-sm font-medium text-white">The first posts are in progress.</p>
+                  <p className="mt-2 text-sm leading-relaxed text-white/60">I’m preparing practical notes from my work in applied AI and software engineering.</p>
+                </div>
+                <h2 className="mt-10 text-[11px] uppercase tracking-[0.18em] text-white/45">Topics I plan to write about</h2>
+                <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {upcomingTopics.map((topic) => (
+                    <article key={topic.title} className="min-h-32 rounded-2xl border border-white/10 bg-white/[0.02] p-5 flex flex-col justify-between">
+                      <h3 className="text-base leading-snug tracking-tight text-white/85">{topic.title}</h3>
+                      <p className="mt-5 text-xs text-white/45">{topic.category} · Coming soon</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </section>
       )}
